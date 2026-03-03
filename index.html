@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عيادة بلسم الطبية</title>
+  <!-- Font Awesome 6 (Free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Cairo (modern, clean) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --white: #ffffff;
+      --medical-blue: #2a7faa;
+      --teal: #16a5b3;
+      --teal-light: #c2e9f0;
+      --blue-light: #e6f2fa;
+      --soft-gray: #f8fafc;
+      --text-dark: #1e3b4f;
+      --text-soft: #2d4e63;
+      --glass-bg: rgba(255, 255, 255, 0.75);
+      --glass-border: rgba(42, 127, 170, 0.2);
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --shadow: 0 20px 40px -15px rgba(22, 165, 179, 0.25);
+      --bg-body: #f4fbfe;
+      --nav-bg: rgba(255, 255, 255, 0.9);
+      --footer-bg: #1e3b4f;
+      --footer-text: #e2f0f7;
+      --accent-gradient: linear-gradient(145deg, var(--medical-blue), var(--teal));
+      --counter-bg: linear-gradient(135deg, #d4edf5, #b9e3f0);
+    }
+
+    body.dark {
+      --white: #1a2b33;
+      --medical-blue: #3e92b0;
+      --teal: #2b9cad;
+      --teal-light: #1f5f6b;
+      --blue-light: #1d404d;
+      --soft-gray: #1e2f38;
+      --text-dark: #d9ecf5;
+      --text-soft: #bfdde8;
+      --glass-bg: rgba(30, 45, 55, 0.8);
+      --glass-border: rgba(65, 150, 170, 0.35);
+      --card-bg: rgba(35, 55, 65, 0.8);
+      --shadow: 0 20px 40px -10px rgba(0,40,50,0.7);
+      --bg-body: #14262e;
+      --nav-bg: rgba(20, 45, 55, 0.95);
+      --footer-bg: #0d252f;
+      --footer-text: #c0dae5;
+      --counter-bg: linear-gradient(135deg, #1d4a57, #123b45);
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-dark);
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.6;
+      transition: background-color 0.4s, color 0.3s;
+    }
+
+    /* ===== UTILS ===== */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 0;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ===== GLASS CARD ===== */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* ===== STICKY HEADER ===== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      border-bottom: 2px solid var(--teal-light);
+      padding: 1rem 0;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 90%;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--teal);
+    }
+    .theme-toggle {
+      background: transparent;
+      border: 1.5px solid var(--medical-blue);
+      border-radius: 40px;
+      padding: 0.3rem 1.2rem;
+      display: flex;
+      gap: 0.8rem;
+      cursor: pointer;
+    }
+    .hamburger {
+      display: none;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #d5ecf9, #c1e6f0, #aad4e9);
+      border-radius: 0 0 5rem 5rem;
+    }
+    .hero-content {
+      text-align: center;
+      width: 100%;
+    }
+    .hero h1 {
+      font-size: 3.8rem;
+      color: var(--text-dark);
+    }
+    .hero h1 span {
+      color: var(--medical-blue);
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-medical {
+      background: var(--accent-gradient);
+      border: none;
+      padding: 0.9rem 2.5rem;
+      border-radius: 50px;
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(22, 165, 179, 0.4);
+      transition: 0.3s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-medical:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 30px rgba(42, 127, 170, 0.5);
+    }
+
+    /* ===== COUNTERS ===== */
+    .counter-grid {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+    .counter-item {
+      background: var(--counter-bg);
+      padding: 2rem 3rem;
+      border-radius: 3rem;
+      text-align: center;
+      min-width: 180px;
+    }
+    .counter-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--medical-blue);
+    }
+
+    /* ===== SERVICE CARDS ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 2rem 1.5rem;
+      border: 1px solid var(--glass-border);
+      transition: all 0.3s;
+      text-align: center;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--teal);
+      box-shadow: 0 25px 35px -10px var(--teal);
+    }
+    .service-icon {
+      font-size: 3rem;
+      color: var(--teal);
+      margin-bottom: 1rem;
+    }
+
+    /* ===== BOOKING FORM ===== */
+    .booking-form {
+      display: grid;
+      gap: 1.5rem;
+      max-width: 700px;
+      margin: auto;
+    }
+    .form-group {
+      position: relative;
+    }
+    .booking-form input,
+    .booking-form select,
+    .booking-form textarea {
+      width: 100%;
+      padding: 1.2rem 1.5rem;
+      border-radius: 60px;
+      border: 1px solid var(--teal-light);
+      background: var(--card-bg);
+      color: var(--text-dark);
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+    .booking-form input:focus,
+    .booking-form select:focus,
+    .booking-form textarea:focus {
+      outline: none;
+      border-color: var(--medical-blue);
+      box-shadow: 0 0 0 4px rgba(42, 127, 170, 0.25);
+      transform: scale(1.02);
+    }
+    /* animated field (glow on focus) */
+    .booking-form input:focus, .booking-form select:focus {
+      animation: fieldGlow 0.5s ease;
+    }
+    @keyframes fieldGlow {
+      0% { box-shadow: 0 0 0 0 rgba(42, 127, 170, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(22, 165, 179, 0.2); }
+      100% { box-shadow: 0 0 0 4px rgba(42, 127, 170, 0.25); }
+    }
+
+    /* ===== FAQ ACCORDION ===== */
+    .accordion-item {
+      background: var(--card-bg);
+      border-radius: 1.5rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+    }
+    .accordion-header {
+      padding: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      background: rgba(42, 127, 170, 0.05);
+    }
+    .accordion-content {
+      max-height: 0;
+      padding: 0 1.2rem;
+      transition: max-height 0.4s;
+      overflow: hidden;
+    }
+    .accordion-item.active .accordion-content {
+      max-height: 200px;
+      padding-bottom: 1.2rem;
+    }
+
+    /* ===== REVEAL ANIMATION ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: all 0.8s;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== FLOATING TRUST BADGE ===== */
+    .floating-trust {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      background: var(--accent-gradient);
+      color: white;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 10px 25px rgba(0,100,130,0.5);
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 99;
+    }
+    .floating-trust:hover {
+      width: 200px;
+      border-radius: 50px;
+      gap: 10px;
+    }
+    .floating-trust span {
+      display: none;
+      font-size: 1.1rem;
+    }
+    .floating-trust:hover span {
+      display: inline;
+    }
+
+    footer {
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 2rem 0;
+      margin-top: 4rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: var(--nav-bg);
+        backdrop-filter: blur(30px);
+        position: absolute;
+        top: 80px;
+        left: 5%;
+        width: 90%;
+        border-radius: 2rem;
+        padding: 2rem;
+        border: 1px solid var(--teal);
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .hamburger {
+        display: block;
+      }
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky header -->
+  <header class="header">
+    <div class="nav-container">
+      <div class="logo">عيادة بلسم</div>
+      <div class="hamburger"><i class="fas fa-bars"></i></div>
+      <nav class="nav-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#about">عن الطبيب</a>
+        <a href="#services">الخدمات</a>
+        <a href="#booking">حجز موعد</a>
+        <a href="#faq">الأسئلة</a>
+        <a href="#contact">تواصل</a>
+        <div class="theme-toggle" id="themeToggle">
+          <i class="fas fa-sun"></i>
+          <i class="fas fa-moon"></i>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN 6 PAGES (sections) -->
+  <main>
+    <!-- 1. الرئيسية -->
+    <section id="home" class="hero reveal">
+      <div class="hero-content">
+        <h1>صحتك <span>أمانة</span></h1>
+        <p style="font-size:1.5rem;">نضع ثقتك في المقام الأول</p>
+        <a href="#booking" class="btn-medical">احجز موعدك الآن</a>
+      </div>
+    </section>
+
+    <!-- 2. عن الطبيب -->
+    <section id="about" class="container reveal">
+      <h2 class="section-title">عن الطبيب</h2>
+      <div class="glass-card" style="display:flex; flex-wrap:wrap; gap:2rem; align-items:center;">
+        <div style="flex:1; min-width:200px; text-align:center;">
+          <i class="fas fa-user-md" style="font-size: 8rem; color:var(--medical-blue);"></i>
+        </div>
+        <div style="flex:3;">
+          <h3 style="color:var(--teal);">د. خالد السلمان</h3>
+          <p>استشاري الباطنة والجهاز الهضمي، خبرة أكثر من 15 سنة في تشخيص وعلاج الأمراض المزمنة. عضو الجمعية الطبية العربية. نقدم رعاية شاملة بمعايير عالمية.</p>
+          <div class="counter-grid" style="justify-content:flex-start; gap:1.5rem;">
+            <div class="counter-item" style="padding:1rem 2rem;"><span class="counter-number" data-target="25">0</span><p>سنة خبرة</p></div>
+            <div class="counter-item" style="padding:1rem 2rem;"><span class="counter-number" data-target="15">0</span><p>k+ مريض</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. الخدمات الطبية -->
+    <section id="services" class="container reveal">
+      <h2 class="section-title">خدماتنا</h2>
+      <div class="services-grid">
+        <div class="service-card"><i class="fas fa-heartbeat service-icon"></i><h3>فحص شامل</h3><p>تقييم دوري للحالة الصحية مع تحاليل متقدمة</p></div>
+        <div class="service-card"><i class="fas fa-stethoscope service-icon"></i><h3>باطنة عامة</h3><p>تشخيص وعلاج الأمراض المزمنة والحادة</p></div>
+        <div class="service-card"><i class="fas fa-lungs service-icon"></i><h3>جهاز تنفسي</h3><p>علاج الربو والحساسية واضطرابات التنفس</p></div>
+        <div class="service-card"><i class="fas fa-baby service-icon"></i><h3>رعاية أطفال</h3><p>متابعة نمو الأطفال وتطعيمات</p></div>
+      </div>
+    </section>
+
+    <!-- 4. حجز موعد (animated form) -->
+    <section id="booking" class="container reveal">
+      <h2 class="section-title">حجز موعد</h2>
+      <div class="glass-card">
+        <form class="booking-form" onsubmit="event.preventDefault(); alert('تم إرسال طلب الحجز، سنتواصل معك قريباً.');">
+          <div class="form-group"><input type="text" placeholder="الاسم الكامل" required></div>
+          <div class="form-group"><input type="text" placeholder="رقم الجوال" required></div>
+          <div class="form-group"><input type="email" placeholder="البريد الإلكتروني"></div>
+          <div class="form-group"><select><option>اختر الخدمة</option><option>فحص شامل</option><option>باطنة</option><option>أطفال</option></select></div>
+          <div class="form-group"><input type="date" required></div>
+          <div class="form-group"><textarea rows="3" placeholder="ملاحظات إضافية"></textarea></div>
+          <button type="submit" class="btn-medical" style="width:100%;">تأكيد الحجز</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 5. الأسئلة الشائعة (accordion) -->
+    <section id="faq" class="container reveal">
+      <h2 class="section-title">الأسئلة الشائعة</h2>
+      <div class="accordion-item">
+        <div class="accordion-header">كيف أحجز موعد؟ <i class="fas fa-chevron-down"></i></div>
+        <div class="accordion-content">يمكنك استخدام نموذج الحجز أعلاه أو الاتصال على الرقم الموحد.</div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">هل تقبلون التأمين الطبي؟ <i class="fas fa-chevron-down"></i></div>
+        <div class="accordion-content">نعم، نتعامل مع معظم شركات التأمين الكبرى في المملكة.</div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">ما هي أوقات العمل؟ <i class="fas fa-chevron-down"></i></div>
+        <div class="accordion-content">السبت إلى الخميس ٩ صباحاً - ٩ مساءً. الجمعة مغلق.</div>
+      </div>
+    </section>
+
+    <!-- 6. تواصل معنا -->
+    <section id="contact" class="container reveal">
+      <h2 class="section-title">تواصل معنا</h2>
+      <div class="glass-card" style="max-width:700px; margin:auto;">
+        <form onsubmit="event.preventDefault(); alert('شكراً، رسالتك وصلت');">
+          <div class="booking-form" style="gap:1rem;">
+            <input type="text" placeholder="الاسم">
+            <input type="email" placeholder="البريد">
+            <textarea rows="4" placeholder="رسالتك"></textarea>
+            <button class="btn-medical">إرسال</button>
+          </div>
+        </form>
+        <div style="margin-top:2rem; text-align:center;">
+          <i class="fas fa-phone-alt"></i> ٠٠٩٦٦ ١٢٣ ٤٥٦ ٧٨٩ <br>
+          <i class="fas fa-map-marker-alt"></i> الرياض، حطب
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- floating trust badge -->
+  <div class="floating-trust" onclick="window.location='#booking'">
+    <i class="fas fa-calendar-check"></i>
+    <span>حجز سريع</span>
+  </div>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap;">
+      <p>© 2025 عيادة بلسم - الثقة تبدأ هنا</p>
+      <p>أزرق + تيل</p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // theme toggle
+      const toggle = document.getElementById('themeToggle');
+      toggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('clinicTheme', document.body.classList.contains('dark') ? 'dark' : 'light');
+      });
+      if (localStorage.getItem('clinicTheme') === 'dark') document.body.classList.add('dark');
+
+      // mobile menu
+      const hamburger = document.querySelector('.hamburger');
+      const navLinks = document.querySelector('.nav-links');
+      hamburger.addEventListener('click', () => navLinks.classList.toggle('show'));
+      document.querySelectorAll('.nav-links a').forEach(l => l.addEventListener('click', () => navLinks.classList.remove('show')));
+
+      // smooth + page transition effect
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href.startsWith('#')) {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+              document.body.style.animation = 'none';
+              target.scrollIntoView({ behavior: 'smooth' });
+              document.body.style.animation = 'fade 0.5s';
+            }
+          }
+        });
+      });
+
+      // counters
+      const counters = document.querySelectorAll('.counter-number');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const counter = entry.target;
+            const target = +counter.getAttribute('data-target');
+            let count = 0;
+            const update = () => {
+              if (count < target) {
+                count += Math.ceil(target / 60);
+                counter.innerText = count;
+                setTimeout(update, 25);
+              } else {
+                counter.innerText = target;
+              }
+            };
+            update();
+            observer.unobserve(counter);
+          }
+        });
+      }, { threshold: 0.5 });
+      counters.forEach(c => observer.observe(c));
+
+      // reveal scroll
+      const reveals = document.querySelectorAll('.reveal');
+      function checkReveal() {
+        reveals.forEach(el => {
+          const winHeight = window.innerHeight;
+          const top = el.getBoundingClientRect().top;
+          if (top < winHeight - 120) el.classList.add('active');
+        });
+      }
+      window.addEventListener('scroll', checkReveal);
+      window.addEventListener('load', checkReveal);
+
+      // FAQ accordion
+      document.querySelectorAll('.accordion-header').forEach(header => {
+        header.addEventListener('click', function() {
+          const item = this.parentElement;
+          item.classList.toggle('active');
+          const icon = this.querySelector('i');
+          icon.classList.toggle('fa-chevron-down');
+          icon.classList.toggle('fa-chevron-up');
+        });
+      });
+
+      // active link highlight on scroll
+      const sections = document.querySelectorAll('section[id]');
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(s => {
+          const top = s.offsetTop - 150;
+          if (pageYOffset >= top) current = s.getAttribute('id');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+        });
+      });
+
+      // extra smooth for floating
+    })();
+  </script>
+
+  <style>
+    .nav-links a.active {
+      color: var(--teal);
+      border-bottom: 2px solid var(--teal);
+    }
+    .counter-item p { font-weight: 600; }
+    body { animation: none; }
+    @keyframes fade { 0% { opacity: 0.5; } 100% { opacity: 1; } }
+  </style>
+</body>
+</html>
